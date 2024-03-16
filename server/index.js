@@ -11,7 +11,7 @@ function generateComputerChoice() {
 // Returns the winner
 function getWinner(userChoice, computerChoice) {
     if (userChoice === computerChoice) {
-        return 'It\'s a tie!';
+        return "It's a tie!";
     } else if (
         (userChoice === 'rock' && computerChoice === 'scissors') ||
         (userChoice === 'paper' && computerChoice === 'rock') ||
@@ -29,25 +29,31 @@ function startGame() {
     });
 }
 function playRound(name) {
-    rl.question('Enter your choice (rock, paper, or scissors): ', (userChoice) => {
-        // Validate user input
-        if (['rock', 'paper', 'scissors'].includes(userChoice)) {
-            const computerChoice = generateComputerChoice();
-            console.log(`Computer chooses ${computerChoice}`);
-            const result = getWinner(userChoice, computerChoice);
-            console.log(result);
-            rl.question('Do you want to play again? (yes/no): ', (answer) => {
-                if (answer.toLowerCase() === 'yes') {
-                    playRound(name);
-                } else {
-                    console.log('Thanks for playing! Goodbye.');
-                    rl.close();
-                }
-            });
-        } else {
-            console.log('Invalid choice. Please try again.');
-            playRound(name);
+    rl.question(
+        'Enter your choice (rock, paper, or scissors): ',
+        (userChoice) => {
+            // Validate user input
+            if (['rock', 'paper', 'scissors'].includes(userChoice)) {
+                const computerChoice = generateComputerChoice();
+                console.log(`Computer chooses ${computerChoice}`);
+                const result = getWinner(userChoice, computerChoice);
+                console.log(result);
+                rl.question(
+                    'Do you want to play again? (yes/no): ',
+                    (answer) => {
+                        if (answer.toLowerCase() === 'yes') {
+                            playRound(name);
+                        } else {
+                            console.log('Thanks for playing! Goodbye.');
+                            rl.close();
+                        }
+                    }
+                );
+            } else {
+                console.log('Invalid choice. Please try again.');
+                playRound(name);
+            }
         }
-    });
+    );
 }
 startGame();

@@ -77,3 +77,12 @@ button:hover {
         rgba(44, 187, 99, 0.25) 0 16px 32px;
     transform: scale(1.05) rotate(-1deg);
 }
+.sys-selection {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+#sys-info {
+    color: #333;
+    font-weight: bold;
+}
